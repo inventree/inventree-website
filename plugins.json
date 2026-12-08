@@ -122,6 +122,39 @@
       "content_txt": "Use RapiDoc for Inventree API docs.\nSetup\n\n\nInstall\nInstall this plugin in the webinterface with the packagename inventree-rapidoc\n\n\nEnable\nEnable the plugin in the plugin settings. You need to be signed in as a superuser for this.\nThe server will restart if you enable the plugin\n\n\nConfigure\nThere are no configuration options for this plugin. Your server needs to have URL and App mixins enabled.\n\n\nLicense\nThis project is licensed under the MIT license.",
       "content": "Use RapiDoc for Inventree API docs.\n\n## Setup\n\n1. Install\nInstall this plugin in the webinterface with the packagename `inventree-rapidoc`\n\n2. Enable\nEnable the plugin in the plugin settings. You need to be signed in as a superuser for this.\n**The server will restart if you enable the plugin**\n\n3. Configure\nThere are no configuration options for this plugin. Your server needs to have `URL` and `App` mixins enabled.\n\n## License\nThis project is licensed under the MIT license.\n\n"
     },
+    "/MrRyzz/inventree-autoipn-generator": {
+      "name": "inventree-autoipn-generator",
+      "author": "MrRyzz",
+      "url": "/plugins/inventree-autoipn-generator/",
+      "last_modified": "2026-12-08",
+      "open_source": true,
+      "license": "MIT",
+      "stable": true,
+      "maintained": true,
+      "pypi": true,
+      "package_name": "inventree-autoipn-generator",
+      "links": {
+        "website": null,
+        "issue_tracker": "https://github.com/MrRyzz/inventree-autoIPN-generator/issues",
+        "github": "https://github.com/MrRyzz/inventree-autoIPN-generator",
+        "gitlab": null,
+        "source": null
+      },
+      "categories": [
+        "Settings",
+        "Validation",
+        "Urls",
+        "UserInterface"
+      ],
+      "tags": [
+        "Part",
+        "IPN",
+        "Category",
+        "Generator"
+      ],
+      "content_txt": "Give each part category a prefix. When a new part is saved, it gets an IPN like RES-0042, without anyone typing it in.\n\nThe IPN is written in the same save as the part, so no background worker is needed. CSV imports get IPNs too.\nSubcategories use their parent's prefix unless they have their own.\nAn IPN someone typed in by hand is left alone.\nIf there is no free IPN left, you get an error that says so. The plugin never makes a duplicate.\n\n\nInstallation\nGo to Admin Center \u2192 Plugins \u2192 Install Plugin and enter inventree-autoipn-generator as the package name, or add it to plugins.txt. Then activate the plugin, and turn on Enable URL integration and Enable interface integration in System Settings \u2192 Plugin Settings for the settings page and the category tab.\nBuilt and tested with InvenTree 1.7.5.\nPatterns\nPatterns are picked from a few choices on the settings page, or written by hand:\n| Token | Becomes |\n| --- | --- |\n| {prefix} | The category prefix. Subcategories without one use the nearest parent's. |\n| {seq:N} | The next number in sequence, N digits, zero padded. |\n| {rand:N} | A random N-digit number that no other part uses. |\nA category can have its own pattern. Prefixes can be suggested from category names, imported and exported as JSON, and parts that already exist can get their IPNs in one go, with a preview first.\nSee the README for the full guide.",
+      "content": "Give each part category a prefix. When a new part is saved, it gets an IPN like `RES-0042`, without anyone typing it in.\n\n- The IPN is written in the same save as the part, so no background worker is needed. CSV imports get IPNs too.\n- Subcategories use their parent's prefix unless they have their own.\n- An IPN someone typed in by hand is left alone.\n- If there is no free IPN left, you get an error that says so. The plugin never makes a duplicate.\n\n![Settings page](https://raw.githubusercontent.com/MrRyzz/inventree-autoIPN-generator/main/docs/images/settings-page.png)\n\n## Installation\n\nGo to *Admin Center \u2192 Plugins \u2192 Install Plugin* and enter `inventree-autoipn-generator` as the package name, or add it to `plugins.txt`. Then activate the plugin, and turn on *Enable URL integration* and *Enable interface integration* in *System Settings \u2192 Plugin Settings* for the settings page and the category tab.\n\nBuilt and tested with InvenTree 1.7.5.\n\n## Patterns\n\nPatterns are picked from a few choices on the settings page, or written by hand:\n\n| Token | Becomes |\n| --- | --- |\n| `{prefix}` | The category prefix. Subcategories without one use the nearest parent's. |\n| `{seq:N}` | The next number in sequence, N digits, zero padded. |\n| `{rand:N}` | A random N-digit number that no other part uses. |\n\nA category can have its own pattern. Prefixes can be suggested from category names, imported and exported as JSON, and parts that already exist can get their IPNs in one go, with a preview first.\n\nSee the [README](https://github.com/MrRyzz/inventree-autoIPN-generator#readme) for the full guide.\n"
+    },
     "/SchrodingersGat/inventree-brother-plugin": {
       "name": "inventree-brother-plugin",
       "author": "SchrodingersGat",
@@ -746,6 +779,15 @@
       "url": "/plugins/publishers/#piramja",
       "content_txt": "And in the end, we have no choice but to embrace the chaos and laugh about it.",
       "content": "And in the end, we have no choice but to embrace the chaos and laugh about it."
+    },
+    "/MrRyzz": {
+      "short_name": "MrRyzz",
+      "name": "Reha Atabey",
+      "github": "MrRyzz",
+      "website": "https://github.com/MrRyzz",
+      "url": "/plugins/publishers/#mrryzz",
+      "content_txt": "Electronics engineer who runs an electronics design house.",
+      "content": "Electronics engineer who runs an electronics design house."
     },
     "/afwkiers": {
       "short_name": "afkiwers",

@@ -349,6 +349,9 @@
         <loc>https://inventree.org/plugins/inventree-apprise/</loc>
       </url>
       <url>
+        <loc>https://inventree.org/plugins/inventree-autoipn-generator/</loc>
+      </url>
+      <url>
         <loc>https://inventree.org/plugins/inventree-brother-plugin/</loc>
       </url>
       <url>
