@@ -735,23 +735,14 @@
     }
   },
   "publishers": {
-    "/MrRyzz": {
-      "short_name": "MrRyzz",
-      "name": "Reha Atabey",
-      "github": "MrRyzz",
-      "website": "https://github.com/MrRyzz",
-      "url": "/plugins/publishers/#mrryzz",
-      "content_txt": "Electronics engineer who runs an electronics design house.",
-      "content": "Electronics engineer who runs an electronics design house."
-    },
-    "/wolflu05": {
-      "short_name": "wolflu05",
-      "name": "Lukas",
-      "github": "wolflu05",
-      "website": null,
-      "url": "/plugins/publishers/#wolflu05",
-      "content_txt": "",
-      "content": ""
+    "/lippoliv": {
+      "short_name": "lippoliv",
+      "name": "Oliver Lippert",
+      "github": "lippoliv",
+      "website": "https://www.linkedin.com/in/oliver-lippert-730b9927/",
+      "url": "/plugins/publishers/#lippoliv",
+      "content_txt": "With over 15 years of experience and big big passion I learned to take care about the details. They build up to the big picture we have in mind. I'm planning ahead &amp; act early to prevent a big bang.",
+      "content": "With over 15 years of experience and big big passion I learned to take care about the details. They build up to the big picture we have in mind. I'm planning ahead & act early to prevent a big bang."
     },
     "/matmair": {
       "short_name": "matmair",
@@ -762,6 +753,15 @@
       "content_txt": "I try to build an ecosystem of reusable plugins and integrations for InvenTree. Code once and KISS!",
       "content": "I try to build an ecosystem of reusable plugins and integrations for InvenTree. Code once and KISS!"
     },
+    "/schrodingersgat": {
+      "short_name": "SchrodingersGat",
+      "name": "Oliver",
+      "github": "SchrodingersGat",
+      "website": "https://inventree.org",
+      "url": "/plugins/publishers/#schrodingersgat",
+      "content_txt": "Maintainer of InvenTree.",
+      "content": "Maintainer of InvenTree."
+    },
     "/melektron": {
       "short_name": "melektron",
       "name": "melektron",
@@ -770,15 +770,6 @@
       "url": "/plugins/publishers/#melektron",
       "content_txt": "Juggling with bits and bytes for fun and profit ;) (and also electrons if I feel like it)",
       "content": "Juggling with bits and bytes for fun and profit ;) (and also electrons if I feel like it)"
-    },
-    "/lippoliv": {
-      "short_name": "lippoliv",
-      "name": "Oliver Lippert",
-      "github": "lippoliv",
-      "website": "https://www.linkedin.com/in/oliver-lippert-730b9927/",
-      "url": "/plugins/publishers/#lippoliv",
-      "content_txt": "With over 15 years of experience and big big passion I learned to take care about the details. They build up to the big picture we have in mind. I'm planning ahead &amp; act early to prevent a big bang.",
-      "content": "With over 15 years of experience and big big passion I learned to take care about the details. They build up to the big picture we have in mind. I'm planning ahead & act early to prevent a big bang."
     },
     "/piramja": {
       "short_name": "piramja",
@@ -789,23 +780,14 @@
       "content_txt": "And in the end, we have no choice but to embrace the chaos and laugh about it.",
       "content": "And in the end, we have no choice but to embrace the chaos and laugh about it."
     },
-    "/SergeoLacruz": {
-      "short_name": "SergeoLacruz",
-      "name": "Michael",
-      "github": "SergeoLacruz",
-      "website": "http://www.buchmann.ruhr",
-      "url": "/plugins/publishers/#sergeolacruz",
-      "content_txt": "Hardware engineer in Germany and vintage fan.",
-      "content": "Hardware engineer in Germany and vintage fan."
-    },
-    "/schrodingersgat": {
-      "short_name": "SchrodingersGat",
-      "name": "Oliver",
-      "github": "SchrodingersGat",
-      "website": "https://inventree.org",
-      "url": "/plugins/publishers/#schrodingersgat",
-      "content_txt": "Maintainer of InvenTree.",
-      "content": "Maintainer of InvenTree."
+    "/MrRyzz": {
+      "short_name": "MrRyzz",
+      "name": "Reha Atabey",
+      "github": "MrRyzz",
+      "website": "https://github.com/MrRyzz",
+      "url": "/plugins/publishers/#mrryzz",
+      "content_txt": "Electronics engineer who runs an electronics design house.",
+      "content": "Electronics engineer who runs an electronics design house."
     },
     "/afwkiers": {
       "short_name": "afkiwers",
@@ -824,6 +806,24 @@
       "url": "/plugins/publishers/#lavissawow",
       "content_txt": "Yes, WoW is for World of Warcraft",
       "content": "Yes, WoW is for World of Warcraft"
+    },
+    "/SergeoLacruz": {
+      "short_name": "SergeoLacruz",
+      "name": "Michael",
+      "github": "SergeoLacruz",
+      "website": "http://www.buchmann.ruhr",
+      "url": "/plugins/publishers/#sergeolacruz",
+      "content_txt": "Hardware engineer in Germany and vintage fan.",
+      "content": "Hardware engineer in Germany and vintage fan."
+    },
+    "/wolflu05": {
+      "short_name": "wolflu05",
+      "name": "Lukas",
+      "github": "wolflu05",
+      "website": null,
+      "url": "/plugins/publishers/#wolflu05",
+      "content_txt": "",
+      "content": ""
     }
   }
 }
