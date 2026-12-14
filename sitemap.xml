@@ -388,6 +388,9 @@
         <loc>https://inventree.org/plugins/inventree-order-history/</loc>
       </url>
       <url>
+        <loc>https://inventree.org/plugins/inventree-part-pricing-update/</loc>
+      </url>
+      <url>
         <loc>https://inventree.org/plugins/inventree-rapidoc/</loc>
       </url>
       <url>
@@ -401,6 +404,9 @@
       </url>
       <url>
         <loc>https://inventree.org/plugins/inventree-supplier-panel/</loc>
+      </url>
+      <url>
+        <loc>https://inventree.org/plugins/inventree-supplier-part-import/</loc>
       </url>
       <url>
         <loc>https://inventree.org/plugins/inventree-test-statistics/</loc>
