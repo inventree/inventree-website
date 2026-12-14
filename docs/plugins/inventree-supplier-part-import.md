@@ -34,6 +34,8 @@ parameters, datasheet, image and RoHS / REACH.
 - Alternate suppliers, datasheet and image, manufacturer RoHS / REACH declarations
 - Duplicate detection (MPN, SKU of any supplier, old names of renamed products): update the existing part instead
 - Optional IPN proposal
+- Optional **import from a barcode scan** (web and InvenTree app): an unknown Mouser, DigiKey or Farnell P/N is
+  imported with the proposed values (in the background worker) and the new part is opened
 
 Requires [inventree-part-pricing-update](https://github.com/Kamaar/inventree-part-pricing-update) (API credentials,
 daily quota and prices).
