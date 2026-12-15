@@ -1,12 +1,12 @@
 stats:
   - name: Docker pulls
-    number: 4064081
+    number: 4071772
     icon: ti-brand-docker
   - name: GitHub Stars
-    number: 8189
+    number: 8201
     icon: ti-star
   - name: Forks
-    number: 1693
+    number: 1697
     icon: ti-git-fork
   - name: Contributors
     number: 194
