@@ -33,10 +33,6 @@ A [bare metal installation guide](https://docs.inventree.org/en/stable/start/ins
 
 ### DigitalOcean
 
-<a href="https://marketplace.digitalocean.com/apps/inventree?refcode=d6172576d014"><img src="https://www.deploytodo.com/do-btn-blue-ghost.svg" alt="Deploy to DO" width="auto" height="40" /></a>
-
-InvenTree is available as a one-click install on the DigitalOcean marketplace. The image makes use of the installer and is maintained by team member [matmair](plugins/publishers.md#matmair). The source is available [here](https://github.com/invenhost/inventree_droplet).
-
 <p>
   <a href="https://www.digitalocean.com/">
     <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/PoweredByDO/DO_Powered_by_Badge_blue.svg" alt="Powered by DigitalOcean badge" width="201px">
