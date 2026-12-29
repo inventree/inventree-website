@@ -474,6 +474,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="2026/12/29/1.8.0/" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.8.0 Release
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="2026/11/03/1.7.0/" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -566,17 +577,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         1.2.7 Release
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="2026/03/25/security-release/" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Action required - Upcoming Security Release
       </span>
     </span>
   </a>
@@ -1821,6 +1821,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="2026/12/29/1.8.0/" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.8.0 Release
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="2026/11/03/1.7.0/" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1919,17 +1930,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="2026/03/25/security-release/" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Action required - Upcoming Security Release
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1947,6 +1947,263 @@
 <p>Release announcements, guides and updates from the InvenTree team.
 Subscribe via <a href="feed_rss_created.xml">RSS</a> or <a href="feed_json_created.json">JSON feed</a>.</p>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://github.com/SchrodingersGat.png" alt="Oliver">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-29 00:00:00+00:00">December 29, 2026</time></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              17 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="180-release"><a class="toclink" href="2026/12/29/1.8.0/">1.8.0 Release</a></h2>
+<p>InvenTree 1.8.0 has been released! This release includes a large number of security fixes and hardening improvements, new features, and bug fixes. It also contains a number of breaking changes, particularly to authentication, server configuration and the plugin API, so please review the breaking changes below before updating. We recommend all users to update to this version as soon as possible.</p>
+<h4 id="changelog"><a class="toclink" href="2026/12/29/1.8.0/#changelog">Changelog</a></h4>
+<p>Major changes are documented in the <code>CHANGELOG.md</code> file in the repository. For a full list of changes, please refer to the <a href="https://github.com/inventree/InvenTree/releases/tag/1.8.0">release notes</a>.</p>
+<h4 id="update-procedure"><a class="toclink" href="2026/12/29/1.8.0/#update-procedure">Update Procedure</a></h4>
+<p>To update to the latest version of InvenTree, please follow the updating instructions provided in the <a href="https://docs.inventree.org">InvenTree documentation</a>. Note that the particular update procedure may vary depending on your installation method.</p>
+<h3 id="breaking-changes"><a class="toclink" href="2026/12/29/1.8.0/#breaking-changes">Breaking Changes</a></h3>
+<p>While we strive to maintain backward compatibility, there are some breaking changes in this release. This release contains more breaking changes than usual, as a result of a concerted effort to tighten up the default security posture of InvenTree. While many of these are minor, and should not affect most users, we recommend that you review the list of breaking changes to ensure that your installation will continue to function as expected after the update. Each breaking change is documented in detail below:</p>
+<h4 id="allowed-hosts-default"><a class="toclink" href="2026/12/29/1.8.0/#allowed-hosts-default">Allowed Hosts Default</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13416">PR #13416</a> changes the configuration file template so that it no longer sets <code>allowed_hosts</code> to <code>*</code>, which was overly permissive and could allow host header spoofing. Allowed hosts now default to the host of <code>INVENTREE_SITE_URL</code>, and a production server with neither <code>INVENTREE_SITE_URL</code> nor <code>INVENTREE_ALLOWED_HOSTS</code> set will not start.</p>
+<p>Existing configuration files are not modified by the update. However, we strongly recommend that you remove <code>*</code> from <code>allowed_hosts</code> in your configuration file, and ensure that <code>INVENTREE_SITE_URL</code> is set to the URL used to access your server. A warning (INVE-W23) is now shown in the admin center if <code>*</code> is still present.</p>
+<h4 id="magic-link-login-disabled-by-default"><a class="toclink" href="2026/12/29/1.8.0/#magic-link-login-disabled-by-default">Magic Link Login Disabled by Default</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13532">PR #13532</a> disables login via "magic link" (a login link sent by email) by default, <em>including for existing installations</em>. If your users rely on magic link login, re-enable it by setting <code>magic_link: true</code> under <code>auth_methods</code> in the configuration file, or by setting the environment variable <code>INVENTREE_AUTH_METHODS='{"magic_link": true}'</code>.</p>
+<h4 id="basic-authentication-can-be-disabled"><a class="toclink" href="2026/12/29/1.8.0/#basic-authentication-can-be-disabled">Basic Authentication Can Be Disabled</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13169">PR #13169</a> allows basic (username and password) authentication against the API to be disabled, using the <code>basic</code> key of the <code>auth_methods</code> configuration option. Basic authentication remains enabled for existing installations, but is <em>disabled</em> in the configuration file template used for new installations.</p>
+<p>While basic authentication is disabled, scripts and applications cannot request an API token using a username and password. If you have automated scripts or integrations which authenticate this way, either switch them to use an API token or OAuth2, or enable basic authentication by setting <code>basic: true</code> under <code>auth_methods</code>.</p>
+<h4 id="oauth2-and-mfa-enforcement"><a class="toclink" href="2026/12/29/1.8.0/#oauth2-and-mfa-enforcement">OAuth2 and MFA Enforcement</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13616">PR #13616</a> refuses OAuth2 password grants for users who have MFA configured, and for all users while MFA is enforced. While MFA is enforced, existing OAuth2 credentials (including refresh tokens) of users without MFA are also refused, until the user sets up MFA. Users of OAuth2 client applications who are affected by this change will need to configure MFA on their account, and re-authenticate.</p>
+<h4 id="shared-gunicorn-configuration"><a class="toclink" href="2026/12/29/1.8.0/#shared-gunicorn-configuration">Shared Gunicorn Configuration</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13631">PR #13631</a> consolidates the web server configuration, so that all installation methods (docker, package and bare metal) now use a single shared gunicorn configuration file, located at <code>src/backend/InvenTree/gunicorn.conf.py</code>. The <code>contrib/container/gunicorn.conf.py</code> file has been removed.</p>
+<ul>
+<li>Custom docker images, Dockerfiles or other distribution methods which copy or reference the old file must be updated to use the new location.</li>
+<li>Local edits to a copy of the old file are no longer applied. Instead, use the new <code>INVENTREE_GUNICORN_WORKERS</code>, <code>INVENTREE_GUNICORN_TIMEOUT</code>, <code>INVENTREE_GUNICORN_ACCESS_LOG</code> and <code>INVENTREE_GUNICORN_ERROR_LOG</code> environment variables - refer to the "Web Server Options" section of the <a href="https://docs.inventree.org/en/stable/start/config/">configuration documentation</a>.</li>
+</ul>
+<h4 id="package-installer-listens-locally"><a class="toclink" href="2026/12/29/1.8.0/#package-installer-listens-locally">Package Installer Listens Locally</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13675">PR #13675</a> changes the package installation so that the web server only accepts local connections on port 6000, meaning it can no longer be reached from other machines without going through nginx. This also applies when an existing installation is updated. If you have a proxy on another machine which connects directly to port 6000, run <code>inventree config:set INVENTREE_WEB_ADDR=0.0.0.0</code> and restart InvenTree.</p>
+<h4 id="role-based-api-endpoints-fail-closed"><a class="toclink" href="2026/12/29/1.8.0/#role-based-api-endpoints-fail-closed">Role-Based API Endpoints Fail Closed</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13435">PR #13435</a> changes how API endpoints which use role-based permissions behave if the required role cannot be determined (e.g. if the serializer is not a <code>ModelSerializer</code>). Previously, such endpoints skipped the role check entirely ("fail open"); now, access is denied for all users except superusers ("fail closed").</p>
+<p>Plugins which expose API views without a model-backed serializer must now declare the required role with the <code>role_required</code> attribute (e.g. <code>role_required = 'part'</code>), otherwise those views will return <code>403 Forbidden</code> for non-superusers.</p>
+<h4 id="action-endpoint-permissions"><a class="toclink" href="2026/12/29/1.8.0/#action-endpoint-permissions">Action Endpoint Permissions</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13410">PR #13410</a> requires the <em>change</em> permission for the matching role on API "action" endpoints for stock, build orders, sales orders, return orders and transfer orders (e.g. counting stock, or issuing an order). Creating build outputs requires <code>build.add</code>, and deleting build outputs requires <code>build.delete</code>. Users or service accounts which perform these actions may need their role permissions adjusted.</p>
+<h4 id="admin-endpoint-permissions"><a class="toclink" href="2026/12/29/1.8.0/#admin-endpoint-permissions">Admin Endpoint Permissions</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13599">PR #13599</a> requires both staff status <em>and</em> the <em>admin</em> role for the API endpoints which manage SSO providers and OAuth2 applications, including for read access. Additional endpoints now also require the admin scope when accessed via OAuth2.</p>
+<h4 id="nested-detail-fields"><a class="toclink" href="2026/12/29/1.8.0/#nested-detail-fields">Nested Detail Fields</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13573">PR #13573</a> enforces permission checks for nested serializers. Nested detail fields in API responses (e.g. <code>part_detail</code>) are now omitted at every level if the user does not have permission to view the nested model. API clients must not assume that these fields are always present in the response.</p>
+<h4 id="read-only-api-fields"><a class="toclink" href="2026/12/29/1.8.0/#read-only-api-fields">Read-Only API Fields</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13271">PR #13271</a> makes a number of API fields read-only, as they are managed by dedicated endpoints and must not be edited directly. Values provided for these fields are now ignored:</p>
+<ul>
+<li><code>consumed</code> (BuildLine)</li>
+<li><code>received_date</code> (ReturnOrderLineItem)</li>
+<li><code>barcode_hash</code> (ManufacturerPart, SalesOrderShipment)</li>
+<li><code>issue_date</code> (SalesOrder, ReturnOrder, TransferOrder)</li>
+<li><code>complete_date</code> (ReturnOrder, TransferOrder)</li>
+</ul>
+<h4 id="stock-item-build-fields"><a class="toclink" href="2026/12/29/1.8.0/#stock-item-build-fields">Stock Item Build Fields</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13265">PR #13265</a> makes the <code>is_building</code> and <code>build</code> fields of the stock item API read-only. Client applications should use the build order API endpoints to create and complete build outputs instead.</p>
+<h4 id="attachment-note-and-parameter-links"><a class="toclink" href="2026/12/29/1.8.0/#attachment-note-and-parameter-links">Attachment, Note and Parameter Links</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13485">PR #13485</a> makes the <code>model_type</code> and <code>model_id</code> fields of attachments, notes and parameters (and the <code>template</code> field of notes) read-only after creation. These objects can no longer be moved to a different linked item via the API - values provided for these fields on update are ignored. To move an attachment, note or parameter, create a new object against the target item and delete the original.</p>
+<h4 id="user-profile-fields"><a class="toclink" href="2026/12/29/1.8.0/#user-profile-fields">User Profile Fields</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13212">PR #13212</a> makes the <code>username</code> and <code>email</code> fields of the <code>/api/user/me/</code> endpoint read-only. Users can no longer change their own username or email address via this endpoint - changes must be made by an administrator.</p>
+<h4 id="stock-ownership-control-removed"><a class="toclink" href="2026/12/29/1.8.0/#stock-ownership-control-removed">Stock Ownership Control Removed</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13456">PR #13456</a> removes the <code>STOCK_OWNERSHIP_CONTROL</code> setting. Stock ownership was never enforced by the API (and has had no effect at all since the legacy user interface was removed), so the setting gave a false impression of access control. The <code>owner</code> field on stock items and locations is retained as informational only (like the <code>responsible</code> field on orders), and does not restrict which users can view or edit stock. If you were relying on this setting, use <a href="https://docs.inventree.org/en/stable/settings/permissions/">user roles</a> to control access instead.</p>
+<p>The <code>check_ownership()</code> methods on the <code>StockItem</code> and <code>StockLocation</code> models have also been removed. A new <code>effective_owner</code> API field, and <code>owner</code> / <code>owned_by_me</code> filters, have been added to the stock item and stock location API endpoints.</p>
+<h4 id="apicallmixin-network-restrictions"><a class="toclink" href="2026/12/29/1.8.0/#apicallmixin-network-restrictions">APICallMixin Network Restrictions</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13640">PR #13640</a> changes the <code>APICallMixin</code> plugin class to refuse calls to private, loopback and link-local network addresses (raising <code>ApiBlockedError</code>, a subclass of <code>requests.ConnectionError</code>). Plugins which call an API on the local network must set <code>API_ALLOW_PRIVATE_NETWORK = True</code>, or pass <code>allow_private=True</code> to <code>api_call</code>. Values passed via <code>url_args</code> are now URL-encoded (commas and <code>%</code> are kept as-is). Existing plugins which call public APIs will continue to operate unchanged.</p>
+<h4 id="navigationmixin-removed"><a class="toclink" href="2026/12/29/1.8.0/#navigationmixin-removed">NavigationMixin Removed</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13594">PR #13594</a> removes the <code>NavigationMixin</code> plugin class (and the <code>navigation</code> mixin type), which has had no effect since the legacy user interface was removed. Plugins which import <code>NavigationMixin</code> will fail to load. Remove the mixin (and the <code>NAVIGATION</code>, <code>NAVIGATION_TAB_NAME</code> and <code>NAVIGATION_TAB_ICON</code> attributes) from the plugin class. To add custom navigation items to the user interface, use the <code>get_ui_navigation_items</code> method of the <code>UserInterfaceMixin</code> instead.</p>
+<h4 id="plugin-module-imports"><a class="toclink" href="2026/12/29/1.8.0/#plugin-module-imports">Plugin Module Imports</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13248">PR #13248</a> moves the internal modules <code>plugin.registry</code>, <code>plugin.helpers</code>, <code>plugin.plugin</code>, <code>plugin.installer</code> and <code>plugin.lease</code>, which can no longer be imported from their previous location. Plugins which import from these modules will fail to load.</p>
+<p>Plugins should import the supported names directly from the <code>plugin</code> package instead: <code>InvenTreePlugin</code>, <code>registry</code>, <code>call_plugin_function</code>, <code>PluginMixinEnum</code>, <code>MixinImplementationError</code> and <code>MixinNotImplementedError</code>. For example, replace <code>from plugin.registry import registry</code> with <code>from plugin import registry</code>. Any other names in these modules are internal, and are not supported for use by plugins.</p>
+<h4 id="model-base-classes-moved"><a class="toclink" href="2026/12/29/1.8.0/#model-base-classes-moved">Model Base Classes Moved</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13293">PR #13293</a> moves various internal model base classes from <code>InvenTree.models</code> to <code>generic.models</code>. If your plugin uses InvenTree model base classes, update your imports to use <code>generic.models</code> before the next major release.</p>
+<h4 id="plugin-settings-dictionary"><a class="toclink" href="2026/12/29/1.8.0/#plugin-settings-dictionary">Plugin Settings Dictionary</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13562">PR #13562</a> changes the <code>get_settings_dict</code> method of the <code>SettingsMixin</code> plugin class so that it no longer includes protected settings by default, as the result is commonly passed to the user interface. Plugins which require these values must specify <code>include_protected=True</code>. Values are now also returned as native types (e.g. <code>False</code> rather than <code>"False"</code>), and respect any plugin settings overridden by the server configuration.</p>
+<h4 id="other-behaviour-changes"><a class="toclink" href="2026/12/29/1.8.0/#other-behaviour-changes">Other Behaviour Changes</a></h4>
+<p>The following changes are not strictly breaking, but may affect existing workflows:</p>
+<ul>
+<li>The <code>INVENTREE_UPLOAD_MAX_SIZE</code> limit now applies to <em>all</em> uploaded files (including images, data import files and report templates), rather than only to attachments (<a href="https://github.com/inventree/InvenTree/pull/13401">PR #13401</a>)</li>
+<li>Stock which is allocated to an order can no longer be removed, and completing a sales order shipment no longer ships more than the quantity actually in stock (<a href="https://github.com/inventree/InvenTree/pull/13298">PR #13298</a>)</li>
+<li>The <code>STOCK_ALLOW_EXPIRED_BUILD</code>, <code>STOCK_ALLOW_EXPIRED_SALE</code> and <code>PART_ALLOW_EDIT_IPN</code> settings are enforced again - when stock expiry is enabled, expired stock can no longer be allocated to build or sales orders unless the corresponding setting is enabled. A number of settings which have had no effect since the legacy user interface was removed have also been deleted (<a href="https://github.com/inventree/InvenTree/pull/13369">PR #13369</a>, <a href="https://github.com/inventree/InvenTree/pull/13404">PR #13404</a>)</li>
+<li>API requests which modify an existing object now lock the database row and run within a single transaction. If the object is locked by another long-running process, the request returns a <code>409 Conflict</code> response and can be retried (<a href="https://github.com/inventree/InvenTree/pull/13274">PR #13274</a>)</li>
+<li>Generic plugin events (<code>.created</code>, <code>.saved</code>, <code>.deleted</code>) are no longer generated for audit log entries by default - the new <code>AUDIT_LOG_ENABLE_EVENTS</code> setting re-enables them (<a href="https://github.com/inventree/InvenTree/pull/13489">PR #13489</a>)</li>
+<li>A <code>ValidationMixin</code> plugin which returns <code>True</code> from <code>validate_serial_number</code> no longer bypasses the built-in serial number uniqueness check (<a href="https://github.com/inventree/InvenTree/pull/13466">PR #13466</a>)</li>
+<li>Models provided by plugins are now identified as <code>app_label.model</code> in the <code>permissions</code> data returned by the user and group API endpoints (<a href="https://github.com/inventree/InvenTree/pull/13663">PR #13663</a>)</li>
+<li>The "Refresh currency exchange rates" action now runs as a background task (<a href="https://github.com/inventree/InvenTree/pull/13664">PR #13664</a>)</li>
+</ul>
+<h3 id="security-fixes"><a class="toclink" href="2026/12/29/1.8.0/#security-fixes">Security Fixes</a></h3>
+<p>A large number of security vulnerabilities have been fixed in this release, along with a range of hardening improvements. Many of these fixes have also been backported to the 1.7.x release series.</p>
+<h4 id="security-advisories"><a class="toclink" href="2026/12/29/1.8.0/#security-advisories">Security Advisories</a></h4>
+<p>The following security advisories have been published in relation to this release:</p>
+<ul>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-pgw6-6rm8-836c">https://github.com/inventree/InvenTree/security/advisories/GHSA-pgw6-6rm8-836c</a></li>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-wqch-pxhh-r2f2">https://github.com/inventree/InvenTree/security/advisories/GHSA-wqch-pxhh-r2f2</a></li>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-7899-4jv2-fw9r">https://github.com/inventree/InvenTree/security/advisories/GHSA-7899-4jv2-fw9r</a></li>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-3jm5-cv9q-v4x6">https://github.com/inventree/InvenTree/security/advisories/GHSA-3jm5-cv9q-v4x6</a></li>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-mvxp-h6wp-w4fv">https://github.com/inventree/InvenTree/security/advisories/GHSA-mvxp-h6wp-w4fv</a></li>
+<li><a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-qf7r-5wcw-w98v">https://github.com/inventree/InvenTree/security/advisories/GHSA-qf7r-5wcw-w98v</a></li>
+</ul>
+<h4 id="magic-link-login"><a class="toclink" href="2026/12/29/1.8.0/#magic-link-login">Magic Link Login</a></h4>
+<p>A number of fixes address weaknesses in the email "magic link" login mechanism:</p>
+<ul>
+<li>The magic link URL was built from the (attacker-controlled) <code>Host</code> header of the incoming request, allowing an unauthenticated attacker to have a valid login link emailed to a victim which pointed to a third-party domain (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-7899-4jv2-fw9r">GHSA-7899-4jv2-fw9r</a>, <a href="https://github.com/inventree/InvenTree/pull/13415">PR #13415</a>). The default <code>allowed_hosts</code> value has also been tightened (<a href="https://github.com/inventree/InvenTree/pull/13416">PR #13416</a> - see Breaking Changes, above)</li>
+<li>Logging in via a magic link bypassed the configured MFA requirements for the user (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-pgw6-6rm8-836c">GHSA-pgw6-6rm8-836c</a>)</li>
+<li>Magic links are now single-use by default, with a sysadmin-configurable option (<a href="https://github.com/inventree/InvenTree/pull/13709">PR #13709</a>)</li>
+<li>Magic link login is now disabled by default (<a href="https://github.com/inventree/InvenTree/pull/13532">PR #13532</a> - see Breaking Changes, above)</li>
+</ul>
+<h4 id="barcode-and-exporter-permission-bypass"><a class="toclink" href="2026/12/29/1.8.0/#barcode-and-exporter-permission-bypass">Barcode and Exporter Permission Bypass</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13349">PR #13349</a> fixes a flaw where the barcode scan endpoint serialized the scanned object without passing the requesting user through to the serializer, so field-level permission checks were skipped. A user with a limited role could read data (such as pricing information, or nested part records) which every other endpoint correctly withheld (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-3jm5-cv9q-v4x6">GHSA-3jm5-cv9q-v4x6</a>).</p>
+<p><a href="https://github.com/inventree/InvenTree/pull/13453">PR #13453</a> fixes a similar issue in the built-in BOM and parameter exporter plugins, which allowed a user with only <code>part.view</code> permission to export restricted supplier, manufacturer, company and parameter data (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-wqch-pxhh-r2f2">GHSA-wqch-pxhh-r2f2</a>).</p>
+<p>Permission checks are now also enforced for all nested serializers (<a href="https://github.com/inventree/InvenTree/pull/13573">PR #13573</a>).</p>
+<h4 id="user-account-details"><a class="toclink" href="2026/12/29/1.8.0/#user-account-details">User Account Details</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13212">PR #13212</a> prevents users from changing their own username and email address via the <code>/api/user/me/</code> endpoint, and prevents duplicate email addresses being assigned to different users. Previously, a user could set their email to another user's address (breaking that user's email login), or rename their account to the username of someone who had not yet logged in - on LDAP or remote-user deployments, that person would then be logged into the attacker's account (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-mvxp-h6wp-w4fv">GHSA-mvxp-h6wp-w4fv</a>).</p>
+<h4 id="metadata-endpoint-permissions"><a class="toclink" href="2026/12/29/1.8.0/#metadata-endpoint-permissions">Metadata Endpoint Permissions</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13213">PR #13213</a> ensures that the generic metadata API endpoints observe the user permissions associated with the underlying models. Previously, any authenticated user could overwrite the metadata of parameter templates and selection lists, which are otherwise editable only by staff (<a href="https://github.com/inventree/InvenTree/security/advisories/GHSA-qf7r-5wcw-w98v">GHSA-qf7r-5wcw-w98v</a>).</p>
+<h4 id="mfa-and-authentication-hardening"><a class="toclink" href="2026/12/29/1.8.0/#mfa-and-authentication-hardening">MFA and Authentication Hardening</a></h4>
+<p>Several related fixes tighten up the interaction between MFA and the various authentication pathways:</p>
+<ul>
+<li>All API endpoints which issue user tokens are now explicitly checked against MFA requirements (<a href="https://github.com/inventree/InvenTree/pull/13214">PR #13214</a>)</li>
+<li>MFA enforcement is now checked within OAuth2 authentication pathways (<a href="https://github.com/inventree/InvenTree/pull/13616">PR #13616</a>)</li>
+<li>The DRF and django-admin login views now redirect to the MFA-aware login screen, and cannot be accessed until required authentication challenges are passed (<a href="https://github.com/inventree/InvenTree/pull/13693">PR #13693</a>)</li>
+<li>Completing a password reset now verifies the user's email address, and passwords are invalidated on account creation, allowing users created by an administrator to set up MFA while it is enforced (<a href="https://github.com/inventree/InvenTree/pull/13241">PR #13241</a>)</li>
+<li>Basic (username and password) authentication can now be disabled entirely (<a href="https://github.com/inventree/InvenTree/pull/13169">PR #13169</a> - see Breaking Changes, above)</li>
+</ul>
+<h4 id="superuser-and-admin-protections"><a class="toclink" href="2026/12/29/1.8.0/#superuser-and-admin-protections">Superuser and Admin Protections</a></h4>
+<p>A number of fixes restrict what non-superuser staff accounts can do, particularly via the django-admin interface:</p>
+<ul>
+<li>Superuser accounts can now only be edited by another superuser (<a href="https://github.com/inventree/InvenTree/pull/13530">PR #13530</a>), and staff users can no longer adjust superuser credentials (<a href="https://github.com/inventree/InvenTree/pull/13584">PR #13584</a>) or view superuser email addresses (<a href="https://github.com/inventree/InvenTree/pull/13695">PR #13695</a>) via django-admin</li>
+<li>Non-superuser admin users can no longer activate plugins via django-admin, aligning it with the API permission checks (<a href="https://github.com/inventree/InvenTree/pull/13657">PR #13657</a>)</li>
+<li>Admin API endpoints now require staff status in addition to the admin role, and more endpoints require the admin scope for OAuth2 access (<a href="https://github.com/inventree/InvenTree/pull/13599">PR #13599</a>)</li>
+</ul>
+<h4 id="additional-hardening"><a class="toclink" href="2026/12/29/1.8.0/#additional-hardening">Additional Hardening</a></h4>
+<p>A number of smaller permission and hardening fixes are also included in this release:</p>
+<ul>
+<li>API endpoints with role-based permissions now "fail closed" if the required role cannot be determined (<a href="https://github.com/inventree/InvenTree/pull/13435">PR #13435</a>)</li>
+<li>Settings for disabled or uninstalled plugins are now protected by default, preventing exposure of sensitive values via the API (<a href="https://github.com/inventree/InvenTree/pull/13559">PR #13559</a>)</li>
+<li>Attachments, notes and parameters can no longer be remapped to a different item after creation, closing a path to bypass permission checks (<a href="https://github.com/inventree/InvenTree/pull/13485">PR #13485</a>)</li>
+<li>Further validation of remote URLs fetched during report generation (<a href="https://github.com/inventree/InvenTree/pull/13306">PR #13306</a>)</li>
+<li>Information about user email addresses is no longer leaked when password reset is disabled (<a href="https://github.com/inventree/InvenTree/pull/13402">PR #13402</a>)</li>
+<li>OAuth2 tokens can now be used to access the <code>/auth/</code> endpoint, enabling media file access for OAuth2 clients (<a href="https://github.com/inventree/InvenTree/pull/13531">PR #13531</a>)</li>
+<li>The docker image build has been restructured, removing a number of unnecessary dependencies from the final image (<a href="https://github.com/inventree/InvenTree/pull/13448">PR #13448</a>)</li>
+</ul>
+<h3 id="new-features"><a class="toclink" href="2026/12/29/1.8.0/#new-features">New Features</a></h3>
+<h4 id="attachment-previews"><a class="toclink" href="2026/12/29/1.8.0/#attachment-previews">Attachment Previews</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13621">PR #13621</a> allows attachments to be previewed directly in the user interface, rather than having to download them first. A new <code>file_viewer</code> plugin UI type allows plugins to provide custom previews for additional file types.</p>
+<h4 id="apicallmixin-enhancements"><a class="toclink" href="2026/12/29/1.8.0/#apicallmixin-enhancements">APICallMixin Enhancements</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13640">PR #13640</a> significantly extends the <code>APICallMixin</code> plugin class, in preparation for enhanced supplier integration support. Plugins can now use a range of authentication strategies (<code>API_AUTH</code>: token, header, query parameter, basic, OAuth2 client credentials, or a custom function), override authentication and request preparation via hooks, and raise specific exceptions for each kind of failure. Every API call can also be recorded to the database (with sensitive values masked), allowing staff users with the admin role to audit and debug requests.</p>
+<h4 id="project-codes-on-stock-items"><a class="toclink" href="2026/12/29/1.8.0/#project-codes-on-stock-items">Project Codes on Stock Items</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13484">PR #13484</a> adds project codes to stock items, with matching API fields and filters (<code>project_code</code>, <code>has_project_code</code>). A project code can also be assigned to stock when receiving items against a purchase order.</p>
+<h4 id="audit-log-improvements"><a class="toclink" href="2026/12/29/1.8.0/#audit-log-improvements">Audit Log Improvements</a></h4>
+<p>Building on the audit log introduced in 1.7.0, the audit log now records status transitions as a single change with display labels, and stores a snapshot of relevant fields (such as stock quantity) with each entry (<a href="https://github.com/inventree/InvenTree/pull/13451">PR #13451</a>). Stock allocation to, and deallocation from, build orders, sales orders and transfer orders is now recorded (<a href="https://github.com/inventree/InvenTree/pull/13520">PR #13520</a>), as are changes to stock locations (<a href="https://github.com/inventree/InvenTree/pull/13626">PR #13626</a>).</p>
+<h4 id="build-order-allocation"><a class="toclink" href="2026/12/29/1.8.0/#build-order-allocation">Build Order Allocation</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13509">PR #13509</a> adds an optional "build quantity" to build order auto-allocation, allowing untracked stock to be allocated for a number of additional build outputs rather than the entire build. Untracked stock can also now be automatically allocated when completing build outputs.</p>
+<p>Available BOM substitutes are now displayed in the build order line items table (<a href="https://github.com/inventree/InvenTree/pull/13538">PR #13538</a>), and parts can be ordered directly from the BOM table (<a href="https://github.com/inventree/InvenTree/pull/13612">PR #13612</a>).</p>
+<h4 id="table-search-fields"><a class="toclink" href="2026/12/29/1.8.0/#table-search-fields">Table Search Fields</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13346">PR #13346</a> adds the ability to select which fields are searched in each table, along with a matching <code>search_fields</code> query parameter for API list endpoints.</p>
+<h4 id="regional-locale"><a class="toclink" href="2026/12/29/1.8.0/#regional-locale">Regional Locale</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13438">PR #13438</a> adds a <em>Regional Locale</em> setting, which controls the format of numbers, currencies and dates independently of the user interface language. It can be overridden in each user profile, and is supported by the report formatting helpers.</p>
+<h4 id="stock-location-enhancements"><a class="toclink" href="2026/12/29/1.8.0/#stock-location-enhancements">Stock Location Enhancements</a></h4>
+<p>Stock location types now support custom parameters (<a href="https://github.com/inventree/InvenTree/pull/13339">PR #13339</a>), and a new <code>exclude_from_stock</code> attribute allows stock items in specified locations to be excluded from stock availability calculations (<a href="https://github.com/inventree/InvenTree/pull/13166">PR #13166</a>).</p>
+<h4 id="manufacturer-barcode-plugin"><a class="toclink" href="2026/12/29/1.8.0/#manufacturer-barcode-plugin">Manufacturer Barcode Plugin</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13266">PR #13266</a> adds a "Manufacturer Barcode" plugin, which provides fallback barcode matching against manufacturer part numbers, and a <code>BARCODE_PRIORITY</code> attribute which controls the order in which barcode plugins are queried. The barcode scan dialog can also now be kept open for multiple consecutive scans (<a href="https://github.com/inventree/InvenTree/pull/13373">PR #13373</a>).</p>
+<h4 id="supplier-lead-time"><a class="toclink" href="2026/12/29/1.8.0/#supplier-lead-time">Supplier Lead Time</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13647">PR #13647</a> adds an optional <code>lead_time_days</code> field to supplier parts, recording the supplier lead time in days. The field is displayed on the supplier part detail page, and is available as a sortable column in the supplier part table.</p>
+<h4 id="currency-exchange-providers"><a class="toclink" href="2026/12/29/1.8.0/#currency-exchange-providers">Currency Exchange Providers</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13664">PR #13664</a> updates the built-in <em>InvenTree Currency Exchange</em> plugin to use the current frankfurter API, and adds a <em>Rate Provider</em> setting to select which central bank (or blend of providers) publishes the exchange rates. The default provider (European Central Bank) matches the previous behaviour. The list of supported currencies can also now be edited directly from the currencies page (<a href="https://github.com/inventree/InvenTree/pull/13335">PR #13335</a>).</p>
+<h4 id="plugin-development"><a class="toclink" href="2026/12/29/1.8.0/#plugin-development">Plugin Development</a></h4>
+<p>A number of enhancements have been made for plugin developers:</p>
+<ul>
+<li>Plugin events now include <code>user_id</code>, <code>event_id</code> and <code>timestamp</code> keyword arguments, allowing plugins to identify the triggering user and avoid processing the same event more than once (<a href="https://github.com/inventree/InvenTree/pull/13487">PR #13487</a>, <a href="https://github.com/inventree/InvenTree/pull/13494">PR #13494</a>)</li>
+<li>Validation plugins can determine which user initiated a change via <code>get_current_user</code> (<a href="https://github.com/inventree/InvenTree/pull/13455">PR #13455</a>), and can validate (or prevent) receipt of purchase order line items (<a href="https://github.com/inventree/InvenTree/pull/13535">PR #13535</a>)</li>
+<li>Plugins can provide selection-aware actions in table headers via <code>get_ui_table_actions</code> (<a href="https://github.com/inventree/InvenTree/pull/13199">PR #13199</a>)</li>
+<li>UI plugins can access the native details rendering components (<a href="https://github.com/inventree/InvenTree/pull/13512">PR #13512</a>), link rendering helpers (<a href="https://github.com/inventree/InvenTree/pull/13193">PR #13193</a>) and page path parameters (<a href="https://github.com/inventree/InvenTree/pull/13495">PR #13495</a>)</li>
+<li>The new <code>ModelFeatureToggleMixin</code> allows plugin models to declare the role or global setting which controls whether their features are displayed in the user interface (<a href="https://github.com/inventree/InvenTree/pull/13511">PR #13511</a>)</li>
+<li>Staff users are alerted when active plugins rely on a disabled plugin integration (<a href="https://github.com/inventree/InvenTree/pull/13281">PR #13281</a>)</li>
+</ul>
+<h4 id="data-import-improvements"><a class="toclink" href="2026/12/29/1.8.0/#data-import-improvements">Data Import Improvements</a></h4>
+<p>The data importer has received a large number of fixes and improvements in this release, including support for importing the "tags" field (<a href="https://github.com/inventree/InvenTree/pull/13418">PR #13418</a>), accepting import rows as a background task (<a href="https://github.com/inventree/InvenTree/pull/13564">PR #13564</a>), and improved error handling, permission checks and file limits.</p>
+<h4 id="bare-metal-setup"><a class="toclink" href="2026/12/29/1.8.0/#bare-metal-setup">Bare Metal Setup</a></h4>
+<p><a href="https://github.com/inventree/InvenTree/pull/13646">PR #13646</a> adds the <code>invoke setup</code> command, which performs the first-time setup of a bare metal installation. The bare metal installation guide now uses systemd rather than supervisor to manage the InvenTree processes, and the example <code>contrib/deploy/supervisord.conf</code> file has been removed. Existing installations can continue to use supervisor - refer to the "Migrating from Supervisor" section of the update documentation to switch.</p>
+<h4 id="other-improvements"><a class="toclink" href="2026/12/29/1.8.0/#other-improvements">Other Improvements</a></h4>
+<ul>
+<li>Consuming build orders are shown in the child stock items table (<a href="https://github.com/inventree/InvenTree/pull/13208">PR #13208</a>)</li>
+<li>Total cost is displayed on the purchase and sales order line items tabs (<a href="https://github.com/inventree/InvenTree/pull/13336">PR #13336</a>)</li>
+<li>Optional part revision column in the BOM table (<a href="https://github.com/inventree/InvenTree/pull/13267">PR #13267</a>)</li>
+<li>A warning is shown before closing the template editor with unsaved changes (<a href="https://github.com/inventree/InvenTree/pull/13280">PR #13280</a>)</li>
+<li>Performance improvements for parametric filtering (<a href="https://github.com/inventree/InvenTree/pull/13393">PR #13393</a>), login page load (<a href="https://github.com/inventree/InvenTree/pull/13073">PR #13073</a>) and general page loading (<a href="https://github.com/inventree/InvenTree/pull/13600">PR #13600</a>)</li>
+</ul>
+<h3 id="bug-fixes"><a class="toclink" href="2026/12/29/1.8.0/#bug-fixes">Bug Fixes</a></h3>
+<p>As always, we have provided a number of <a href="https://github.com/inventree/InvenTree/pulls?q=is%3Apr%20label%3Abug%20is%3Aclosed%20milestone%3A1.8.0">bug fixes</a> with this release. Thanks to the many community members who have contributed to identifying and resolving these issues!</p>
+<h3 id="contributing"><a class="toclink" href="2026/12/29/1.8.0/#contributing">Contributing</a></h3>
+<p>InvenTree is an open source project, and we welcome contributions from the community. There are many ways to contribute to the project, including code contributions, translation efforts, documentation improvements, and financial support.</p>
+<h4 id="new-contributors"><a class="toclink" href="2026/12/29/1.8.0/#new-contributors">New Contributors</a></h4>
+<p>As always we would like to thank all of our contributors for their hard work and dedication to the InvenTree project. In particular, we would like to welcome the following new contributors who have made their first contributions in this release:</p>
+<ul>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/jaharoni" title="GitHub User: jaharoni">@jaharoni</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13166">https://github.com/inventree/InvenTree/pull/13166</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/sufyanaslam198" title="GitHub User: sufyanaslam198">@sufyanaslam198</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13201">https://github.com/inventree/InvenTree/pull/13201</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/carmelom" title="GitHub User: carmelom">@carmelom</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13206">https://github.com/inventree/InvenTree/pull/13206</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/mapbrandt" title="GitHub User: mapbrandt">@mapbrandt</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13208">https://github.com/inventree/InvenTree/pull/13208</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/trippiez" title="GitHub User: trippiez">@trippiez</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13260">https://github.com/inventree/InvenTree/pull/13260</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/newAM" title="GitHub User: newAM">@newAM</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13270">https://github.com/inventree/InvenTree/pull/13270</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/m-allan" title="GitHub User: m-allan">@m-allan</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13267">https://github.com/inventree/InvenTree/pull/13267</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/jbc-af" title="GitHub User: jbc-af">@jbc-af</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13264">https://github.com/inventree/InvenTree/pull/13264</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/arjunkotwal-del" title="GitHub User: arjunkotwal-del">@arjunkotwal-del</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13287">https://github.com/inventree/InvenTree/pull/13287</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/Syogo-Suganoya" title="GitHub User: Syogo-Suganoya">@Syogo-Suganoya</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13281">https://github.com/inventree/InvenTree/pull/13281</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/Quimxi" title="GitHub User: Quimxi">@Quimxi</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13295">https://github.com/inventree/InvenTree/pull/13295</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/LeonKie" title="GitHub User: LeonKie">@LeonKie</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13348">https://github.com/inventree/InvenTree/pull/13348</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/mamad2184" title="GitHub User: mamad2184">@mamad2184</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13298">https://github.com/inventree/InvenTree/pull/13298</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/Sauvi72" title="GitHub User: Sauvi72">@Sauvi72</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13373">https://github.com/inventree/InvenTree/pull/13373</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/farirat" title="GitHub User: farirat">@farirat</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13420">https://github.com/inventree/InvenTree/pull/13420</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/MrStark65" title="GitHub User: MrStark65">@MrStark65</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13446">https://github.com/inventree/InvenTree/pull/13446</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/7h0ma5" title="GitHub User: 7h0ma5">@7h0ma5</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13199">https://github.com/inventree/InvenTree/pull/13199</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/TargoDove" title="GitHub User: TargoDove">@TargoDove</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13517">https://github.com/inventree/InvenTree/pull/13517</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/GPGrieco" title="GitHub User: GPGrieco">@GPGrieco</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13547">https://github.com/inventree/InvenTree/pull/13547</a></li>
+<li><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/mdabydeen" title="GitHub User: mdabydeen">@mdabydeen</a> made their first contribution in <a href="https://github.com/inventree/InvenTree/pull/13665">https://github.com/inventree/InvenTree/pull/13665</a></li>
+</ul>
+<h4 id="code-contributions"><a class="toclink" href="2026/12/29/1.8.0/#code-contributions">Code Contributions</a></h4>
+<p>Check out our GitHub page for a list of <a href="https://github.com/inventree/InvenTree/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22help%20wanted%22">outstanding issues</a> and feature requests. If you are a developer or want to become one, you can help to contribute to the project by submitting a pull request.</p>
+<h4 id="translation"><a class="toclink" href="2026/12/29/1.8.0/#translation">Translation</a></h4>
+<p>Our <a href="https://crowdin.com/project/inventree">translation efforts</a> continue to grow, with coverage increasing across a wide range of languages. We are grateful to all of our translators who have contributed to making InvenTree accessible to users around the world.</p>
+<p>If you are interested in contributing to the translation efforts, please visit our <a href="https://crowdin.com/project/inventree">Crowdin project</a> and join the community of translators.</p>
+<h4 id="documentation-technical-writing"><a class="toclink" href="2026/12/29/1.8.0/#documentation-technical-writing">Documentation / Technical Writing</a></h4>
+<p>If you have experience with technical writing, you can help to improve the InvenTree documentation. We are always looking for help to improve the documentation and make it more accessible to new users.</p>
+<h4 id="report-bugs"><a class="toclink" href="2026/12/29/1.8.0/#report-bugs">Report Bugs</a></h4>
+<p>If you encounter a bug in InvenTree, please report it on our <a href="https://github.com/inventree/inventree/issues">GitHub issues page</a>. Please ensure that you provide as much information as possible to help us diagnose and fix the issue.</p>
+<h4 id="financial-contributions"><a class="toclink" href="2026/12/29/1.8.0/#financial-contributions">Financial Contributions</a></h4>
+<p>Sponsorships help to keep this project sustainable, and buys time for the core developers to commit to the project. A recurring or one off sponsorship is a great way to help InvenTree development to continue at full steam!</p>
+<p>The work undertaken to keep InvenTree running is done by a very small group of core developers, who do so in their spare time (and are not sponsored by their employers to work on InvenTree). If you benefit from the InvenTree project, please consider contributing to maintain vibrant development of this software!</p>
+<ul>
+<li><a href="/fund#github-sponsors">GitHub</a></li>
+</ul>
+<p>If you are using InvenTree in a commercial setting, please consider sponsoring the project to help support ongoing development and maintenance. Your support is greatly appreciated and helps to ensure that InvenTree remains a viable and sustainable project for years to come.</p>
+<p>If your company benefits from InvenTree, please consider a <a href="/fund#polar">one time sponsorship</a> or a <a href="/fund#polar">recurring sponsorship</a> to help support the project.</p>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
@@ -2337,51 +2594,6 @@ The vulnerabilities allow known users to privilege escalate within an InvenTree 
     
       <nav class="md-post__action">
         <a href="./2026/04/07/1.2.7/">
-          Continue reading
-        </a>
-      </nav>
-    
-    
-  </div>
-</article>
-      
-        <article class="md-post md-post--excerpt">
-  <header class="md-post__header">
-    
-      <nav class="md-post__authors md-typeset">
-        
-          <span class="md-author">
-            <img src="https://github.com/matmair.png" alt="Matthias Mair">
-          </span>
-        
-      </nav>
-    
-    <div class="md-post__meta md-meta">
-      <ul class="md-meta__list">
-        <li class="md-meta__item">
-          <time datetime="2026-03-25 00:00:00+00:00">March 25, 2026</time></li>
-        
-        
-          
-          <li class="md-meta__item">
-            
-              1 min read
-            
-          </li>
-        
-        
-      </ul>
-      
-    </div>
-  </header>
-  <div class="md-post__content md-typeset">
-    <h2 id="action-required-upcoming-security-release"><a class="toclink" href="2026/03/25/security-release/">Action required - Upcoming Security Release</a></h2>
-<p>The InvenTree core development team has received a report of a <em>critical security vulnerability</em>  affecting a large range of releases since 2024. We will release a disclosure and a fixed release for the 1.2.x release series on 2026-04-08 21:00 UTC.<br />
-The vulnerability allows for lateral movement and privilege escalation within an InvenTree instance. It has a low attack complexity.</p>
-
-    
-      <nav class="md-post__action">
-        <a href="./2026/03/25/security-release/">
           Continue reading
         </a>
       </nav>
